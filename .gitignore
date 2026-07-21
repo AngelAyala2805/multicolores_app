@@ -1,0 +1,42 @@
+# ── Entorno virtual ──────────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+
+# ── Base de datos SQLite (se genera automáticamente) ─────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+
+# ── Archivos exportados QUBO (se generan en tiempo de ejecución) ─────────────
+exports/
+
+# ── Caché de Python ──────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# ── Distribución / empaquetado ───────────────────────────────────────────────
+dist/
+build/
+*.egg-info/
+*.egg
+
+# ── Herramientas de desarrollo y editores ────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── Variables de entorno / secretos ─────────────────────────────────────────
+.env
+.env.*
+*.env
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+ 
+<!-- ============================================================
+     BLOQUE 1 — Head y estilos CSS embebidos
+     Define metadatos, título de la app y toda la hoja de estilos
+     en una sola etiqueta <style>. No depende de archivos externos.
+     Paleta Multicolores S.A.C.:
+       Azul marino  #1a2b4a  — cabeceras, botones principales
+       Amarillo     #f5c518  — acento, borde superior activo
+       Gris claro   #f4f6f9  — fondo general
+       Blanco       #ffffff  — tarjetas y tablas
+       Rojo suave   #c0392b  — botón eliminar
+       Verde        #27ae60  — botón exportar y mensajes de éxito
+       Gris texto   #2c3e50  — texto general
+     ============================================================ -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multicolores S.A.C. — Optimización de Fórmulas</title>
+ 
+  <style>
+    /* Reset y base */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f6f9;
+      color: #2c3e50;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+ 
+    /* Cabecera principal */
+    header {
+      background: #1a2b4a;
+      color: #ffffff;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 4px solid #f5c518;
+    }
+    header .logo-circle {
+      width: 46px; height: 46px;
+      background: #f5c518;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 18px; color: #1a2b4a;
+      flex-shrink: 0;
+    }
+    header h1 { font-size: 20px; font-weight: 700; letter-spacing: 0.3px; }
+    header p  { font-size: 12px; color: #a8bbd4; margin-top: 2px; }
+ 
+    /* Layout principal */
+    main {
+      max-width: 1100px;
+      margin: 28px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+    }
+    .columna-izquierda { display: flex; flex-direction: column; gap: 24px; }
+    .columna-derecha   { display: flex; flex-direction: column; gap: 24px; }
+ 
+    /* Tarjetas */
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .card-header {
+      background: #1a2b4a;
+      color: #ffffff;
+      padding: 12px 20px;
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-left: 4px solid #f5c518;
+    }
+    .card-body { padding: 20px; }
+ 
+    /* Formularios */
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1a2b4a;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1.5px solid #dce3ee;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #2c3e50;
+      transition: border-color 0.2s;
+      background: #fafbfd;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: #1a2b4a;
+      background: #ffffff;
+    }
+ 
+    /* Grid de dos columnas dentro de formularios */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 12px;
+    }
+ 
+    /* Botones */
+    .btn {
+      display: inline-block;
+      padding: 9px 18px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+      letter-spacing: 0.2px;
+    }
+    .btn:hover   { opacity: 0.88; transform: translateY(-1px); }
+    .btn:active  { transform: translateY(0); }
+    .btn-primary { background: #1a2b4a; color: #ffffff; width: 100%; }
+    .btn-danger  { background: #c0392b; color: #ffffff; padding: 5px 12px; font-size: 12px; }
+    .btn-success { background: #27ae60; color: #ffffff; width: 100%; }
+ 
+    /* Tablas */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    thead tr { background: #1a2b4a; color: #ffffff; }
+    thead th {
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    tbody tr:nth-child(even) { background: #f4f6f9; }
+    tbody tr:hover { background: #eef2f9; }
+    tbody td { padding: 9px 12px; border-bottom: 1px solid #e8ecf3; }
+ 
+    /* Badge de puntaje */
+    .badge-puntaje {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .badge-alto  { background: #d5f5e3; color: #1e8449; }
+    .badge-medio { background: #fef9e7; color: #b7950b; }
+    .badge-bajo  { background: #fadbd8; color: #922b21; }
+ 
+    /* Mensajes */
+    .msg-info    { background: #eaf4fb; border-left: 4px solid #2980b9; color: #1a5276; padding: 12px 16px; border-radius: 6px; font-size: 13px; }
+    .msg-success { background: #eafaf1; border-left: 4px solid #27ae60; color: #1e6b3a; padding: 12px 16px; border-radius: 6px; font-size: 13px; }
+    .msg-warning { background: #fef9e7; border-left: 4px solid #f5c518; color: #7d6608; padding: 12px 16px; border-radius: 6px; font-size: 13px; }
+ 
+    /* Texto vacío */
+    .empty-state {
+      text-align: center;
+      color: #95a5b4;
+      padding: 24px 0;
+      font-size: 13px;
+      font-style: italic;
+    }
+ 
+    /* Etiqueta de pigmentos en resultados */
+    .pigmento-tag {
+      display: inline-block;
+      background: #e8ecf3;
+      color: #1a2b4a;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      margin: 1px 2px;
+    }
+ 
+    /* Footer */
+    footer {
+      text-align: center;
+      color: #95a5b4;
+      font-size: 12px;
+      padding: 24px 0 32px;
+    }
+  </style>
+</head>
+ 
+<body>
+ 
+<!-- ============================================================
+     BLOQUE 2 — Cabecera y formulario de registro de pigmento
+     Muestra el encabezado de la app con el nombre y descripción.
+     Contiene el formulario con los 5 campos de un pigmento nuevo:
+     nombre, tonalidad (0-100), brillo (0-100), resistencia (0-100)
+     y costo (decimal). Al enviar hace POST a /pigmento/agregar.
+     ============================================================ -->
+ 
+  <header>
+    <div class="logo-circle">MC</div>
+    <div>
+      <h1>Multicolores S.A.C. — Sistema de Optimización de Fórmulas</h1>
+      <p>Capa clásica del sistema híbrido · Computación Cuántica via IBM Quantum (QCaaS)</p>
+    </div>
+  </header>
+ 
+  <main>
+    <div class="columna-izquierda">
+ 
+      <!-- Registrar pigmento -->
+      <div class="card">
+        <div class="card-header">⬡ Registrar Pigmento</div>
+        <div class="card-body">
+          <form method="POST" action="/pigmento/agregar">
+            <div class="form-group">
+              <label>Nombre del pigmento</label>
+              <input type="text" name="nombre" placeholder="Ej: Rojo Carmín" required>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Tonalidad (0–100)</label>
+                <input type="number" name="tonalidad" min="0" max="100" step="0.1" placeholder="85" required>
+              </div>
+              <div class="form-group">
+                <label>Brillo (0–100)</label>
+                <input type="number" name="brillo" min="0" max="100" step="0.1" placeholder="70" required>
+              </div>
+              <div class="form-group">
+                <label>Resistencia (0–100)</label>
+                <input type="number" name="resistencia" min="0" max="100" step="0.1" placeholder="90" required>
+              </div>
+              <div class="form-group">
+                <label>Costo (S/.)</label>
+                <input type="number" name="costo" min="0" step="0.01" placeholder="4.50" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">+ Agregar Pigmento</button>
+          </form>
+        </div>
+      </div>
+ 
+ 
+<!-- ============================================================
+     BLOQUE 3 — Tabla de pigmentos registrados
+     Muestra todos los pigmentos almacenados en la base de datos.
+     Jinja2 itera sobre la variable 'pigmentos' enviada por Flask.
+     Cada fila tiene un botón Eliminar que envía POST a
+     /pigmento/eliminar/<id>. Si no hay pigmentos, muestra mensaje.
+     ============================================================ -->
+ 
+      <div class="card">
+        <div class="card-header">☰ Pigmentos Registrados</div>
+        <div class="card-body" style="padding: 0;">
+          {% if pigmentos %}
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Ton.</th>
+                <th>Bri.</th>
+                <th>Res.</th>
+                <th>Costo</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for p in pigmentos %}
+              <tr>
+                <td><strong>{{ p['nombre'] }}</strong></td>
+                <td>{{ p['tonalidad'] }}</td>
+                <td>{{ p['brillo'] }}</td>
+                <td>{{ p['resistencia'] }}</td>
+                <td>S/. {{ "%.2f"|format(p['costo']) }}</td>
+                <td>
+                  <form method="POST" action="/pigmento/eliminar/{{ p['id'] }}" style="margin:0;">
+                    <button type="submit" class="btn btn-danger" 
+                    data-nombre="{{ p['nombre'] }}" 
+                    onclick="return confirm('¿Eliminar ' + this.getAttribute('data-nombre') + '?')">✕</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <div class="empty-state">No hay pigmentos registrados.<br>Agrega el primero con el formulario de arriba.</div>
+          {% endif %}
+        </div>
+      </div>
+ 
+    </div><!-- fin columna izquierda -->
+ 
+    <div class="columna-derecha">
+ 
+ 
+<!-- ============================================================
+     BLOQUE 4 — Formulario de parámetros para generar combinaciones
+     El usuario define los criterios de búsqueda:
+       - Tamaño mín/máx: cuántos pigmentos por fórmula
+       - Tonalidad objetivo: el tono que se quiere lograr (0-100)
+       - Costo máximo: límite de gasto en soles
+       - Brillo mínimo: umbral mínimo de brillo requerido
+       - Umbral de puntaje: puntaje mínimo para pasar el filtro
+     Los valores se mantienen después de generar (value="params.campo")
+     para que el usuario no tenga que volver a escribirlos.
+     Envía POST a /generar.
+     ============================================================ -->
+ 
+      <div class="card">
+        <div class="card-header">⚙ Parámetros de Generación y Filtrado</div>
+        <div class="card-body">
+          <form method="POST" action="/generar">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Pigmentos mínimos por fórmula</label>
+                <input type="number" name="tam_min" min="1" max="10"
+                  value="{{ params.get('tam_min', 2) }}" required>
+              </div>
+              <div class="form-group">
+                <label>Pigmentos máximos por fórmula</label>
+                <input type="number" name="tam_max" min="1" max="10"
+                  value="{{ params.get('tam_max', 3) }}" required>
+              </div>
+              <div class="form-group">
+                <label>Tonalidad objetivo (0–100)</label>
+                <input type="number" name="tonalidad_objetivo" min="0" max="100" step="0.1"
+                  value="{{ params.get('tonalidad_objetivo', 50) }}" required>
+              </div>
+              <div class="form-group">
+                <label>Costo máximo (S/.)</label>
+                <input type="number" name="costo_maximo" min="0" step="0.01"
+                  value="{{ params.get('costo_maximo', 10) }}" required>
+              </div>
+              <div class="form-group">
+                <label>Brillo mínimo (0–100)</label>
+                <input type="number" name="brillo_minimo" min="0" max="100" step="0.1"
+                  value="{{ params.get('brillo_minimo', 60) }}" required>
+              </div>
+              <div class="form-group">
+                <label>Umbral de puntaje mínimo (0–100)</label>
+                <input type="number" name="umbral" min="0" max="100" step="0.1"
+                  value="{{ params.get('umbral', 40) }}" required>
+              </div>
+            </div>
+ 
+            {% if advertencia %}
+            <div class="msg-warning" style="margin-bottom: 14px;">⚠ {{ advertencia }}</div>
+            {% endif %}
+ 
+            {% if info %}
+            <div class="msg-info" style="margin-bottom: 14px;">ℹ {{ info }}</div>
+            {% endif %}
+ 
+            <button type="submit" class="btn btn-primary">▶ Generar Combinaciones</button>
+          </form>
+        </div>
+      </div>
+ 
+ 
+<!-- ============================================================
+     BLOQUE 5 — Tabla de resultados
+     Solo se muestra si Flask envió la variable 'resultados' con
+     al menos un elemento. Muestra cada combinación filtrada con:
+     número de orden, pigmentos que la componen (como etiquetas),
+     sus propiedades calculadas y su puntaje coloreado según rango
+     (verde ≥70, amarillo 40–69, rojo <40).
+     ============================================================ -->
+ 
+      {% if resultados %}
+      <div class="card">
+        <div class="card-header">📊 Combinaciones Candidatas — Resultados del Filtrado</div>
+        <div class="card-body" style="padding: 0; overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Pigmentos de la fórmula</th>
+                <th>Tonalidad</th>
+                <th>Brillo</th>
+                <th>Resistencia</th>
+                <th>Costo S/.</th>
+                <th>Puntaje</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in resultados %}
+              <tr>
+                <td style="color:#95a5b4; font-size:12px;">{{ loop.index }}</td>
+                <td>
+                  {% for nombre in r['pigmentos'] %}
+                  <span class="pigmento-tag">{{ nombre }}</span>
+                  {% endfor %}
+                </td>
+                <td>{{ r['tonalidad'] }}</td>
+                <td>{{ r['brillo'] }}</td>
+                <td>{{ r['resistencia'] }}</td>
+                <td>{{ "%.2f"|format(r['costo_total']) }}</td>
+                <td>
+                  {% if r['puntaje'] >= 70 %}
+                  <span class="badge-puntaje badge-alto">{{ r['puntaje'] }}</span>
+                  {% elif r['puntaje'] >= 40 %}
+                  <span class="badge-puntaje badge-medio">{{ r['puntaje'] }}</span>
+                  {% else %}
+                  <span class="badge-puntaje badge-bajo">{{ r['puntaje'] }}</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {% endif %}
+ 
+ 
+<!-- ============================================================
+     BLOQUE 6 — Sección de exportación al módulo cuántico
+     Solo visible si hay resultados generados. Muestra el número
+     de combinaciones listas para exportar y un botón que envía
+     POST a /exportar. Al volver a la página (redirect de Flask),
+     muestra el mensaje de confirmación con la ruta del archivo
+     JSON generado si la exportación fue exitosa.
+     ============================================================ -->
+ 
+      {% if resultados %}
+      <div class="card">
+        <div class="card-header">⚛ Exportar al Módulo de Computación Cuántica</div>
+        <div class="card-body">
+          <p style="font-size:13px; color:#5d6d7e; margin-bottom:16px;">
+            Se exportarán <strong>{{ resultados|length }} combinaciones candidatas</strong>
+            en formato QUBO (Quadratic Unconstrained Binary Optimization),
+            estructuradas y listas para ser enviadas a <strong>IBM Quantum Platform</strong>
+            donde el algoritmo <strong>QAOA</strong> determinará la fórmula óptima.
+          </p>
+ 
+          {% if mensaje_exportacion %}
+          <div class="msg-success" style="margin-bottom: 16px;">
+            ✓ {{ mensaje_exportacion }}
+          </div>
+          {% endif %}
+ 
+          <form method="POST" action="/exportar">
+            <button type="submit" class="btn btn-success">⬇ Exportar archivo QUBO (.json)</button>
+          </form>
+        </div>
+      </div>
+      {% endif %}
+ 
+      {% if not resultados %}
+      <div class="card">
+        <div class="card-header">⚛ Exportar al Módulo de Computación Cuántica</div>
+        <div class="card-body">
+          {% if mensaje_exportacion %}
+          <div class="msg-warning" style="margin-bottom: 16px;">
+            ⚠ {{ mensaje_exportacion }}
+          </div>
+          {% endif %}
+          <div class="empty-state">
+            Genera combinaciones primero para habilitar la exportación al módulo cuántico.
+          </div>
+        </div>
+      </div>
+      {% endif %}
+ 
+    </div><!-- fin columna derecha -->
+  </main>
+ 
+  <footer>
+    Multicolores S.A.C. · Sistema Híbrido de Optimización de Fórmulas de Pintura ·
+    Capa Clásica (Python / Flask / SQLite) + Capa Cuántica (QAOA / IBM Quantum via QCaaS)
+  </footer>
+ 
+</body>
+</html>
